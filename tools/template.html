@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Intent Signals: every play, priced and scored</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--mut:#6b6a66;--line:#e4e1da;--card:#fff;--acc:#b4532a;--ok:#2f7a4a;--ok2:#4f8f3a;--warn:#a5661b;--bad:#a83232;--chip:#f1eee8;--gold:#b8860b}
+@media (prefers-color-scheme:dark){:root{--bg:#161615;--fg:#ecebe6;--mut:#a09e97;--line:#2e2d2a;--card:#1e1e1c;--acc:#e08a5e;--ok:#6cc08b;--ok2:#9fcf7a;--warn:#e0aa5e;--bad:#e07a7a;--chip:#2a2926;--gold:#e5b94a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:900px;margin:0 auto;padding:32px 18px 60px}
+h1{font-size:28px;margin:0}
+h2{font-size:19px;margin:34px 0 8px}
+.meta{color:var(--mut);font-size:14px;margin:4px 0 16px}
+.big{font-size:19px;margin:0 0 14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0 6px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.kpi b{display:block;font-size:24px;color:var(--acc)}
+.kpi span{font-size:13px;color:var(--mut)}
+.legend{font-size:14px;color:var(--mut);margin:10px 0 0}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.filters span.l{font-size:13px;color:var(--mut);align-self:center;margin-right:4px;min-width:96px}
+button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:99px;padding:3px 11px;cursor:pointer}
+button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+button .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--cc);margin-right:5px}
+.count{font-size:13px;color:var(--mut);margin:10px 0 8px}
+.list{display:flex;flex-direction:column;gap:9px}
+.item{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c1,var(--line));border-radius:10px;padding:11px 14px;display:grid;grid-template-columns:64px 1fr;gap:4px 14px}
+.score{grid-column:1;grid-row:1 / span 6;text-align:center;align-self:start}
+.item > :not(.score){grid-column:2;min-width:0}
+.score b{display:block;font-size:24px;line-height:1.05}
+.score small{font-size:11px;color:var(--mut)}
+.score.hot b{color:var(--gold)}
+.item h3{font-size:16px;margin:0;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.item h3 .num{color:var(--mut);font-weight:500;font-size:13px}
+.new{font-size:11px;font-weight:700;color:#fff;background:var(--acc);border-radius:4px;padding:0 5px}
+.item p{margin:0}
+.money{font-size:14px;color:var(--fg)}
+.money b{color:var(--acc)}
+.money .m{color:var(--mut)}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:3px}
+.t{font-size:12px;background:var(--chip);border-radius:6px;padding:1px 7px}
+.ch{font-size:12px;font-weight:600;color:#fff;border-radius:6px;padding:1px 8px;background:var(--cc)}
+.s{font-size:12px;font-weight:600;border:1px solid currentColor;border-radius:99px;padding:0 8px;white-space:nowrap}
+.s.live{color:var(--ok)}.s.works{color:var(--ok2)}.s.fix{color:var(--warn)}.s.unc{color:var(--mut)}.s.drop{color:var(--bad)}
+.r{font-size:12px;border-radius:6px;padding:1px 7px;border:1px dashed var(--line)}
+details{margin-top:4px;font-size:13px;color:var(--mut)}
+details summary{cursor:pointer}
+.synth{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 18px 12px}
+.synth h1,.synth h2,.synth h3{font-size:17px;margin:16px 0 6px}
+.synth li{margin:4px 0}
+.dead{font-size:14px}
+.dead li{margin:4px 0}
+ul{padding-left:20px}
+a{color:var(--acc)}
+footer{margin-top:36px;font-size:13px;color:var(--mut)}
+@media (max-width:560px){.item{grid-template-columns:1fr}.item > *,.item > :not(.score){grid-column:1}.score{grid-row:auto;text-align:left;display:flex;gap:8px;align-items:baseline}}
+</style>
+</head>
+<body>
+<main>
+<h1>Intent Signals: every play, priced and scored</h1>
+<p class="meta">Updated __UPDATED__ · __COUNT__ plays (__NEW__ new this round) · each checked against its live source, priced on one shared value model, scored by three independent judges</p>
+
+<p class="big">Each play is a place where buyers show, in public and with a date on it, that they need something now, or a lever that puts you in front of them for free. Find them fast and answer in their own words.</p>
+
+<div class="kpis">
+<div class="kpi"><b>__COUNT__</b><span>plays researched and checked</span></div>
+<div class="kpi"><b>__TOP10__</b><span>year-1 middle estimate if the top 10 by score are run (overlaps exist)</span></div>
+<div class="kpi"><b>$40k–$70k</b><span>honest year-1 planning number for a solo owner with AI agents (hours, overlap and assumed prices taken out)</span></div>
+</div>
+
+<p class="legend">The killer score (out of 10) blends three judges: money, speed and ease, edge and safety. Dollar figures are year-1 estimates (low to high) and a 3-year ceiling, on conservative conversion rates; where a product has no published price the value is an assumption. The colored bar shows <b>where you act</b>.</p>
+
+<div class="filters" id="fo"><span class="l">Sort by:</span></div>
+<div class="filters" id="fc"><span class="l">Where you act:</span></div>
+<div class="filters" id="ff"><span class="l">Fits:</span></div>
+<div class="filters" id="fs"><span class="l">Status:</span></div>
+<p class="count" id="count"></p>
+<div class="list" id="list"></div>
+
+<h2>The plan: top plays, first 90 days</h2>
+<div class="synth">__SYNTH__</div>
+
+<h2>Dead ends (don't bother)</h2>
+<ul class="dead">
+<li><b>Political-donor lists:</b> illegal to use for sales (federal law).</li>
+<li><b>Upwork job feeds:</b> shut down Aug 2024. <b>Reddit's and X's free APIs:</b> gone; use free keyword alerts like F5Bot.</li>
+<li><b>Eventbrite and Luma event search:</b> no public search API. <b>GummySearch:</b> closed Nov 2025.</li>
+</ul>
+
+<h2>Lines not to cross</h2>
+<ul class="dead">
+<li>Email follows CAN-SPAM, business to business included.</li>
+<li>No automated LinkedIn scraping; no emailing people found through GitHub.</li>
+<li>Investor-event invites can raise securities rules: have a lawyer look.</li>
+<li>Reply in public where you can, say you made it, one follow-up max.</li>
+</ul>
+
+<footer>Inspired by <a href="https://x.com/dimitarangg/status/2128154765704003599">this post</a> about finding buyers in LinkedIn comments. Estimates, not promises. Updated in place as the research continues.</footer>
+</main>
+<script>
+const P=__DATA__;
+const FITS={ev:"Events & venues",inv:"Investor events",thumb:"File-preview software",ai:"AI dev tools",b2b:"Agencies / any B2B"};
+const ST={live:"Proven live",works:"Works",fix:"Works with a fix",unc:"Unconfirmed",drop:"Dropped"};
+const CH={gh:["GitHub","#7c4dcc"],forum:["Forums","#d9690d"],social:["Social","#2f7fd8"],market:["Marketplaces & platforms","#c22566"],msg:["Direct message or email","#0b8a8a"],irl:["Phone or in person","#2f9343"],own:["Your own site or tool","#6b5b3e"],partner:["Partnerships","#5c6bc0"]};
+const SORT={k:"Killer score",mid:"Year-1 value",ceil:"3-year ceiling",days:"Fastest cash"};
+const money=n=>!n?"$0":n>=1e6?"$"+(n/1e6).toFixed(n>=1e7?0:1)+"M":n>=1e3?"$"+Math.round(n/1e3)+"k":"$"+Math.round(n);
+let fit="all",st="all",ch="all",so="k";
+function chips(el,map,set,cur){el.querySelectorAll("button").forEach(b=>b.remove());
+ [...(map===SORT?[]:[["all","All"]]),...Object.entries(map)].forEach(([k,v])=>{const b=document.createElement("button");const lab=Array.isArray(v)?v[0]:v;
+  if(Array.isArray(v)){b.innerHTML='<span class="dot"></span>'+lab;b.style.setProperty("--cc",v[1])}else b.textContent=lab;
+  if(k===cur)b.className="on";b.onclick=()=>{set(k);render()};el.appendChild(b)})}
+function esc(s){return String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function render(){
+ chips(document.getElementById("fo"),SORT,k=>so=k,so);
+ chips(document.getElementById("fc"),CH,k=>ch=k,ch);
+ chips(document.getElementById("ff"),FITS,k=>fit=k,fit);
+ chips(document.getElementById("fs"),ST,k=>st=k,st);
+ const rows=P.filter(p=>(fit==="all"||p.f.includes(fit))&&(st==="all"||p.st===st)&&(ch==="all"||p.w.includes(ch)))
+  .sort((a,b)=>so==="days"?((a.days||999)-(b.days||999)):(b[so]-a[so]));
+ document.getElementById("count").textContent=rows.length+" of "+P.length+" plays";
+ document.getElementById("list").innerHTML=rows.map(p=>{const c=CH[p.w[0]]||["","#999"];return `<div class="item" style="--c1:${c[1]}">
+<div class="score ${p.k>=7.5?"hot":""}"><b>${p.k.toFixed(1)}</b><small>/10 killer</small></div>
+<h3><span class="num">#${p.id}</span>${esc(p.t)} ${p.new?'<span class="new">NEW</span>':""} <span class="s ${p.st}">${ST[p.st]}</span></h3>
+<p>${esc(p.d)}</p>
+<p class="money">Year 1: <b>${money(p.mid)}</b> <span class="m">(${money(p.lo)} to ${money(p.hi)})</span> · 3-yr ceiling <b>${money(p.ceil)}</b> · first $ in ~${p.days||"?"} days · ~${p.hrs||"?"} h/week</p>
+<div class="tags">${p.w.map(w=>CH[w]?`<span class="ch" style="--cc:${CH[w][1]}">${CH[w][0]}</span>`:"").join("")}${p.f.map(f=>`<span class="t">${FITS[f]||f}</span>`).join("")}<span class="t">${esc(p.src).slice(0,60)}</span><span class="r">${esc(p.r)}</span></div>
+<details><summary>Scores and math</summary>Money ${p.m}/10 · Speed ${p.sp}/10 · Edge ${p.e}/10. ${esc(p.why)}<br>${esc(p.math)}</details>
+</div>`}).join("");
+}
+render();
+</script>
+</body>
+</html>

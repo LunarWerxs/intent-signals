@@ -28,7 +28,8 @@ button .dot{display:inline-block;width:9px;height:9px;border-radius:50%;backgrou
 .count{font-size:13px;color:var(--mut);margin:10px 0 8px}
 .list{display:flex;flex-direction:column;gap:9px}
 .item{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c1,var(--line));border-radius:10px;padding:11px 14px;display:grid;grid-template-columns:64px 1fr;gap:4px 14px}
-.score{grid-row:span 3;text-align:center;align-self:start}
+.score{grid-column:1;grid-row:1 / span 6;text-align:center;align-self:start}
+.item > :not(.score){grid-column:2;min-width:0}
 .score b{display:block;font-size:24px;line-height:1.05}
 .score small{font-size:11px;color:var(--mut)}
 .score.hot b{color:var(--gold)}
@@ -55,7 +56,7 @@ details summary{cursor:pointer}
 ul{padding-left:20px}
 a{color:var(--acc)}
 footer{margin-top:36px;font-size:13px;color:var(--mut)}
-@media (max-width:560px){.item{grid-template-columns:1fr}.score{grid-row:auto;text-align:left;display:flex;gap:8px;align-items:baseline}}
+@media (max-width:560px){.item{grid-template-columns:1fr}.item > *,.item > :not(.score){grid-column:1}.score{grid-row:auto;text-align:left;display:flex;gap:8px;align-items:baseline}}
 </style>
 </head>
 <body>
