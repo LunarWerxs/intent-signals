@@ -97,8 +97,9 @@ prod_list = [[k, n, g] for k, (n, g) in PRODUCTS.items()]
 top10 = sorted(rows, key=lambda r: -r["k"])[:10]
 plan_md = d.get("plan_public_latest", "") or d.get("synthesis_r6_public", "")
 plan_md += "\n\n" + (d.get("synthesis_public") or d.get("synthesis", ""))
+EMAIL_RE = _re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 synth_html = EMAIL_RE.sub("[email]", markdown.markdown(plan_md, extensions=["tables"]))
-J = lambda x: json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
+J = lambda x: EMAIL_RE.sub("[email]", json.dumps(x, ensure_ascii=False)).replace("</", "<\\/")
 T = open(sys.argv[3], encoding="utf-8").read()
 out = (T.replace("__DATA__", J(rows)).replace("__OFFERS__", J(offer_rows)).replace("__PRODUCTS__", J(prod_list))
        .replace("__UPDATED__", html.escape(d.get("updated", ""))).replace("__COUNT__", str(len(rows)))
