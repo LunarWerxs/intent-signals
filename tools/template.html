@@ -22,7 +22,7 @@ h2{font-size:19px;margin:34px 0 8px}
 .legend{font-size:14px;color:var(--mut);margin:10px 0 0}
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end}
 .bar label{display:flex;flex-direction:column;font-size:12px;color:var(--mut);gap:3px}
-select{font:inherit;font-size:14px;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 8px;min-width:150px;max-width:240px}
+select{font:inherit;font-size:14px;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 8px;min-width:120px;max-width:210px}
 .bar .count{font-size:13px;color:var(--mut);margin-left:auto;align-self:center}
 .list{display:flex;flex-direction:column;gap:9px;margin-top:10px}
 .item{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c1,var(--line));border-radius:10px;padding:11px 14px;display:grid;grid-template-columns:64px 1fr;gap:4px 14px}
@@ -77,7 +77,7 @@ section[data-tab].on{display:block}
 <nav class="tabs" id="tabs"><a href="#plays">Plays</a><a href="#plan">The plan</a><a href="#offers">Offers per product</a><a href="#rules">Rules and dead ends</a></nav>
 
 <section data-tab="plays">
-<p class="big">Places where buyers, users or donors show, in public and with a date on it, that they need something now. Scores out of 10 blend money (45%), speed (30%) and edge (25%). Plays under 5 are hidden until you ask.</p>
+<p class="big">Places where buyers, users or donors show, in public and with a date on it, that they need something now. Scores out of 10 blend money (45%), speed (30%) and edge (25%). Plays under 5 are hidden until you ask; cut plays are under Status: Dropped.</p>
 <div class="kpis">
 <div class="kpi"><b>__TOP10__</b><span>year 1, top 10 plays at today's prices</span></div>
 <div class="kpi"><b>__TOP10O__</b><span>the same top 10 with the recommended offers</span></div>
@@ -143,7 +143,7 @@ window.addEventListener("hashchange",tab);tab();
 fill("fo",Object.entries(SORT));
 function render(){
  const fm=+document.getElementById("fm").value,fp=document.getElementById("fp").value,fc=document.getElementById("fc").value,fs=document.getElementById("fs").value,so=document.getElementById("fo").value;
- const base=P.filter(p=>(fp==="all"||p.p.includes(fp))&&(fc==="all"||p.w.includes(fc))&&(fs==="all"||p.st===fs));
+ const base=P.filter(p=>(fp==="all"||p.p.includes(fp))&&(fc==="all"||p.w.includes(fc))&&(fs==="all"?p.st!=="drop":p.st===fs));
  const rows=base.filter(p=>p.k>=fm)
   .sort((a,b)=>so==="days"?((a.days||999)-(b.days||999)):(b[so]-a[so]));
  document.getElementById("count").textContent=rows.length+" of "+P.length+" plays";
@@ -157,7 +157,7 @@ function render(){
 <details><summary>Scores and math</summary>Money ${p.m}/10 · Speed ${p.sp}/10 · Edge ${p.e}/10. ${esc(p.why)}<br>${esc(p.math)}</details>
 </div>`}).join("");
  const ofr=fp==="all"?OF:OF.filter(o=>o.k===fp);
- document.getElementById("offers").innerHTML=`<tr><th>Product</th><th>Today</th><th>Recommended offer</th><th>3-yr value per customer</th></tr>`+ofr.map(o=>`<tr><td class="n"><b>${esc(o.n)}</b><br><small>${esc(o.g)}</small></td><td>${esc(o.now)}</td><td>${esc(o.offer)}<br><small>${esc(o.ladder)}</small>${o.ready?`<br><small><i>First: ${esc(o.ready)}</i></small>`:""}</td><td class="n">${money(o.ltv)} → <b>${money(o.ltvo)}</b></td></tr>`).join("");
+ document.getElementById("offers").innerHTML=`<tr><th>Product</th><th>3-yr value per customer</th><th>Recommended offer</th></tr>`+ofr.map(o=>`<tr><td class="n"><b>${esc(o.n)}</b><br><small>${esc(o.g)} · today: ${esc(o.now)}</small></td><td class="n">${money(o.ltv)} → <b>${money(o.ltvo)}</b></td><td>${esc(o.offer)}<details><summary>Ladder, readiness${o.diag?", why its plays scored low":""}</summary><p><b>Ladder:</b> ${esc(o.ladder)}</p>${o.ready?`<p><b>First:</b> ${esc(o.ready)}</p>`:""}${o.diag?`<p><b>Why low:</b> ${esc(o.diag)}</p>`:""}${o.cap&&o.cap.toLowerCase()!=="none"?`<p><b>Blocker:</b> ${esc(o.cap)}</p>`:""}</details></td></tr>`).join("");
 }
 render();
 </script>

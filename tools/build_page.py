@@ -69,7 +69,7 @@ def slim(p):
         "lo": v.get("y1_low", 0), "mid": v.get("y1_mid", 0), "hi": v.get("y1_high", 0),
         "mo": v.get("y1_mid_with_offer", v.get("y1_mid", 0)), "ceil": v.get("ceiling_3y_usd", 0),
         "days": v.get("days_to_first_dollar", 0), "hrs": v.get("hours_per_week", 0), "math": v.get("math", ""),
-        "new": p["id"] > 76,
+        "new": p.get("round") == 6,
     }
 
 
@@ -83,11 +83,20 @@ offer_rows = [{
     "k": o["product"], "n": PRODUCTS[o["product"]][0], "g": PRODUCTS[o["product"]][1],
     "now": o.get("current_price", ""), "ltv": o.get("current_ltv_usd", 0), "offer": o.get("recommended_offer", ""),
     "ladder": o.get("price_ladder", ""), "ltvo": o.get("ltv_with_offer_usd", 0), "ready": o.get("readiness_note", ""),
-    "wins": o.get("quick_wins", []),
+    "wins": o.get("quick_wins", []), "diag": o.get("diagnosis", ""), "cap": o.get("readiness_cap", ""),
 } for o in offers]
+import re as _re
+for o in offer_rows:
+    parts = [x.strip(" -:") for x in _re.split(r"(?<=[.;:])\s+|\n+", o["now"].strip()) if x.strip(" -:")]
+    useful = [x for x in parts if not x.upper().startswith(("VERIFIED", "UNVERIFIED", "NOTE"))]
+    priced = [x for x in useful if _re.search(r"\$\d|free|not sold|no price|none", x, _re.I)]
+    first = (priced or useful or parts or [""])[0]
+    o["now"] = first if len(first) <= 140 else first[:137].rstrip() + "..."
 prod_list = [[k, n, g] for k, (n, g) in PRODUCTS.items()]
 top10 = sorted(rows, key=lambda r: -r["k"])[:10]
-synth_html = markdown.markdown(d.get("synthesis_public") or d.get("synthesis", ""), extensions=["tables"])
+plan_md = d.get("synthesis_r6_public", "")
+plan_md += "\n\n" + (d.get("synthesis_public") or d.get("synthesis", ""))
+synth_html = markdown.markdown(plan_md, extensions=["tables"])
 J = lambda x: json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
 T = open(sys.argv[3], encoding="utf-8").read()
 out = (T.replace("__DATA__", J(rows)).replace("__OFFERS__", J(offer_rows)).replace("__PRODUCTS__", J(prod_list))
