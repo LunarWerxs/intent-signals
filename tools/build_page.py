@@ -103,6 +103,7 @@ out = (T.replace("__DATA__", J(rows)).replace("__OFFERS__", J(offer_rows)).repla
        .replace("__UPDATED__", html.escape(d.get("updated", ""))).replace("__COUNT__", str(len(rows)))
        .replace("__NEW__", str(sum(r["new"] for r in rows))).replace("__NPROD__", str(len({k for r in rows for k in r["p"]})))
        .replace("__TOP10__", f"${sum(r['mid'] for r in top10):,.0f}").replace("__TOP10O__", f"${sum(r['mo'] for r in top10):,.0f}")
+       .replace("__UNBLOCK__", markdown.markdown(d.get("unblock_md", "").replace("- [ ] ", "- <input type=\"checkbox\"> "), extensions=["tables"]))
        .replace("__SYNTH__", synth_html))
 open(sys.argv[2], "w", encoding="utf-8").write(out)
 print("rows", len(rows), "held product plays", n_hold, "untagged", len(held), "offers", len(offer_rows))
