@@ -4,68 +4,130 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Intent Signals: TL;DR</title>
+<title>Intent Signals: TL;DR of every finding</title>
 <style>
-:root{--bg:#fbfaf7;--fg:#1d1d1b;--mut:#6b6a66;--line:#e4e1da;--card:#fff;--acc:#b4532a}
-@media (prefers-color-scheme:dark){:root{--bg:#161615;--fg:#ecebe6;--mut:#a09e97;--line:#2e2d2a;--card:#1e1e1c;--acc:#e08a5e}}
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--mut:#6b6a66;--line:#e4e1da;--card:#fff;--acc:#b4532a;--ok:#2f7a4a;--ok2:#4f8f3a;--warn:#a5661b;--bad:#a83232;--chip:#f1eee8}
+@media (prefers-color-scheme:dark){:root{--bg:#161615;--fg:#ecebe6;--mut:#a09e97;--line:#2e2d2a;--card:#1e1e1c;--acc:#e08a5e;--ok:#6cc08b;--ok2:#9fcf7a;--warn:#e0aa5e;--bad:#e07a7a;--chip:#2a2926}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:720px;margin:0 auto;padding:36px 20px 60px}
-h1{font-size:30px;margin:0}
-h2{font-size:19px;margin:34px 0 10px}
-.meta{color:var(--mut);font-size:14px;margin:4px 0 20px}
-.big{font-size:21px;line-height:1.45;margin:0 0 22px}
-.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.n{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
-.n b{display:block;font-size:28px;line-height:1.1;color:var(--acc)}
-.n span{font-size:14px;color:var(--mut)}
-ol{padding-left:22px}
-ol li{margin:10px 0}
-ol li b{display:block}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:32px 18px 60px}
+h1{font-size:28px;margin:0}
+h2{font-size:18px;margin:30px 0 8px}
+.meta{color:var(--mut);font-size:14px;margin:4px 0 16px}
+.big{font-size:19px;margin:0 0 14px}
+.legend{font-size:14px;color:var(--mut);margin:6px 0 0}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.filters span{font-size:13px;color:var(--mut);align-self:center;margin-right:4px}
+button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:99px;padding:3px 11px;cursor:pointer}
+button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.count{font-size:13px;color:var(--mut);margin:8px 0}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 14px}
+.item h3{font-size:16px;margin:0;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.item h3 .num{color:var(--mut);font-weight:500;font-size:13px}
+.item p{margin:4px 0 7px}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.t{font-size:12px;background:var(--chip);border-radius:6px;padding:1px 7px;color:var(--fg)}
+.s{font-size:12px;font-weight:600;border:1px solid currentColor;border-radius:99px;padding:0 8px;white-space:nowrap}
+.s.live{color:var(--ok)}.s.works{color:var(--ok2)}.s.fix{color:var(--warn)}.s.unc{color:var(--mut)}.s.drop{color:var(--bad)}
+.r{font-size:12px;border-radius:6px;padding:1px 7px;border:1px dashed var(--line)}
+.dead{font-size:14px}
+.dead li{margin:4px 0}
 ul{padding-left:20px}
-ul li{margin:6px 0}
 a{color:var(--acc)}
-footer{margin-top:40px;font-size:13px;color:var(--mut)}
+footer{margin-top:36px;font-size:13px;color:var(--mut)}
 </style>
 </head>
 <body>
 <main>
-<h1>Intent Signals: TL;DR</h1>
-<p class="meta">Updated 2 Dec 2026 · 29 plays researched, top ones tested on live data</p>
+<h1>Intent Signals: TL;DR of every finding</h1>
+<p class="meta">Updated 2 Dec 2026 · 30 plays, each checked against its live source</p>
 
-<p class="big">The best leads just said, in public, that they need what you sell. Find them within hours, answer using their own words, and it lands as a timely introduction instead of a cold pitch.</p>
+<p class="big">Each play is a place where someone publicly shows, with a date on it, that they need something right now. Find them fast and reply using their own words: it reads as a timely introduction, not a cold pitch.</p>
 
-<div class="nums">
-<div class="n"><b>96</b><span>Houston bars with October sales down 25%+: they want busy nights</span></div>
-<div class="n"><b>225</b><span>Houston venues selling alcohol that weren't a year ago</span></div>
-<div class="n"><b>64</b><span>new Houston liquor-license applications in 30 days</span></div>
-<div class="n"><b>77 👍</b><span>on a Microsoft request for PSD thumbnails, open since 2020</span></div>
-</div>
+<p class="legend">
+Status:
+<span class="s live">Proven live</span> tested with today's data ·
+<span class="s works">Works</span> source confirmed ·
+<span class="s fix">Works with a fix</span> see note ·
+<span class="s unc">Unconfirmed</span> ·
+<span class="s drop">Dropped</span>
+</p>
 
-<h2>Do these, in order</h2>
-<ol>
-<li><b>Mine public state data for venues.</b>Texas publishes monthly bar sales, new liquor licenses and new business permits, free. Falling sales, new openings, new licenses: each is a host who needs a crowd.</li>
-<li><b>Answer old feature requests on GitHub.</b>Years-old "please add X" issues on big projects. One honest "this exists, I made it" comment reaches everyone who asked.</li>
-<li><b>Read rival launch threads.</b>When a competitor launches on Hacker News, its comments fill with people comparing tools. Answer them the same day.</li>
-<li><b>Track insider stock sales.</b>SEC filings show local executives who just became liquid, a fit for investor events. Measuring local volume for a week first.</li>
-</ol>
+<div class="filters" id="ff"><span>Fits:</span></div>
+<div class="filters" id="fs"><span>Status:</span></div>
+<p class="count" id="count"></p>
 
-<h2>What didn't work</h2>
-<ul>
-<li>Q&amp;A sites: no relevant questions in 90 days.</li>
-<li>Searching phrases like "alternative to": mostly noise.</li>
-<li>Several "easy" data sources are dead or paid now (Upwork feeds, Reddit's free API, X's free API).</li>
+<div class="list" id="list"></div>
+
+<h2>Dead ends (don't bother)</h2>
+<ul class="dead">
+<li><b>Political-donor lists:</b> illegal to use for sales (federal law).</li>
+<li><b>Upwork job feeds:</b> shut down Aug 2024.</li>
+<li><b>Reddit's and X's free APIs:</b> gone; use free keyword-alert tools like F5Bot instead.</li>
+<li><b>Eventbrite and Luma event search:</b> no public search API.</li>
+<li><b>GummySearch:</b> closed Nov 2025.</li>
 </ul>
 
-<h2>The lines not to cross</h2>
-<ul>
-<li>Email follows CAN-SPAM, even business to business.</li>
-<li>No scraping LinkedIn, and no emailing people found through GitHub.</li>
-<li>Never use political-donor lists: illegal for sales.</li>
-<li>Reply in public, say you made it, one follow-up max.</li>
+<h2>Lines not to cross</h2>
+<ul class="dead">
+<li>Email follows CAN-SPAM, business to business included.</li>
+<li>No automated LinkedIn scraping; no emailing people found through GitHub.</li>
+<li>Investor-event invites can raise securities rules: have a lawyer look.</li>
+<li>Reply in public where you can, say you made it, one follow-up max.</li>
 </ul>
 
-<footer>Inspired by <a href="https://x.com/dimitarangg/status/2128154765704003599">this post</a> on finding buyers in LinkedIn comments. Updated in place as the research continues.</footer>
+<footer>Inspired by <a href="https://x.com/dimitarangg/status/2128154765704003599">this post</a> about finding buyers in LinkedIn comments. Updated in place as the research continues.</footer>
 </main>
+
+<script>
+const FITS={ev:"Events & venues",inv:"Investor events",thumb:"File-preview software",ai:"AI dev tools",b2b:"Agencies / any B2B"};
+const ST={live:"Proven live",works:"Works",fix:"Works with a fix",unc:"Unconfirmed",drop:"Dropped"};
+const P=[
+// [num, title, tldr, fits[], source, risk, status]
+[13,"Bar-sales dips","Texas publishes every bar's monthly alcohol sales. Venues whose sales are falling want busy nights: 96 Houston venues are down 25%+ on last October.",["ev"],"Public records","Low risk","live"],
+[7,"New businesses and liquor licenses","New sales-tax permits and liquor-license applications, updated daily to weekly. 64 Houston license applications in the last 30 days: new venues that need a crowd.",["ev","b2b"],"Public records","Low risk","live"],
+[14,"Old feature requests on big projects","Years-old \"please add X\" issues on popular GitHub projects (a PSD-thumbnail request on Microsoft PowerToys has 77 👍 since 2020). One honest \"I built this\" comment notifies everyone who asked.",["thumb","ai"],"GitHub","Low risk","live"],
+[30,"Rival launch threads","When a competitor launches on Hacker News, its comments fill with people comparing tools. Two rival multi-agent tools launched in the last 2 days alone.",["ai","b2b"],"Forums","Low risk","live"],
+[17,"Insider stock sales","SEC filings show executives who just sold stock and became liquid. About 1 in 7 filings is a sale; local volume still being measured. Never mention the sale.",["inv"],"Filings","Low risk · legal flag","live"],
+[16,"Code broken by retired AI models","Public repos still calling AI models that were switched off. Their code is broken today; open a real fix and mention your tool only if asked.",["ai"],"GitHub","Medium risk","works"],
+[5,"\"Alternative to\" posts","People asking \"is there a tool that…\" or \"alternative to X\". Real but noisy: most hits were off-topic in testing, so filter hard.",["ai","b2b"],"Forums","Low risk","works"],
+[15,"Usage-limit complaints","Developers complaining they hit their AI usage limits. Strong pain, but only 1–2 posts a week.",["ai"],"Forums","Low risk","works"],
+[18,"Bluesky keyword stream","A free live stream of every Bluesky post; filter for your problem's keywords and reply by hand.",["ai","thumb"],"Social","Low risk","works"],
+[19,"Rival extension reviews","Bad reviews of competing VS Code extensions, readable through an undocumented but working endpoint.",["ai"],"Reviews","Medium risk","works"],
+[20,"New Stack Overflow questions","Fresh questions in your exact tags, from a free API. Disclose that you made the tool.",["ai"],"Forums","Low risk","works"],
+[22,"Designers leaving Adobe","Affinity went free in Oct 2025 and people are switching. Its new file type may not preview in Windows: possibly a feature to build, then a crowd to tell.",["thumb"],"Social","Low risk","works"],
+[1,"Competitor \"won't fix\" requests","Feature requests a competitor closed as \"not planned\". Reply on the issue; never email the people from GitHub data.",["thumb","ai"],"GitHub","Low public · high by email","fix"],
+[3,"Competitor outages","\"Is X down?\" posts while a rival is down. Status-page feeds are free; Downdetector and X cost money. Help after the outage, not during.",["ai","b2b"],"Status pages","Low risk","fix"],
+[4,"Fresh bad reviews","Competitors' 1–2 star reviews from the last week. No review site offers an API, so read by hand and approach the company, not the reviewer.",["b2b","ai"],"Reviews","High if scraped","fix"],
+[6,"Job postings","A company hiring someone to do what your product does. Use public job-board APIs (Greenhouse, Lever, Adzuna); Indeed and LinkedIn have none.",["b2b","ev"],"Job boards","Low risk","fix"],
+[8,"New fundraisers (Form D)","Companies that just filed a private fundraise with the SEC, daily. Offer them a service, not an investment.",["inv","b2b"],"Filings","Low risk · legal flag","fix"],
+[9,"Forced migrations","Users of a platform that raised fees, got sold or shut down. Example: Eventbrite agreed to be bought by Bending Spoons. Check facts before citing them.",["ev","b2b"],"News & forums","Low risk","fix"],
+[10,"YouTube comments","\"How do you do X?\" under videos in your niche. API is free, but its rules ban spam and long-term storage: reply publicly only.",["ai","thumb","b2b"],"Social","Medium-high risk","fix"],
+[11,"Dead business websites","Businesses still listed on Google Maps whose site is down or its certificate expired. Costs about $35 per 1,000 lookups.",["b2b"],"Maps + site check","Medium risk","fix"],
+[12,"Posts with a budget","\"Need X, budget $Y\" posts on Upwork and Reddit hiring boards. Stay on Upwork: taking clients off-platform gets accounts closed.",["b2b"],"Marketplaces","High off-platform","fix"],
+[21,"New website certificates","Every new website gets a public certificate; a new one with your city's name can mean a business launching. The search tool is slow and flaky.",["ev","b2b"],"Public records","Low risk","fix"],
+[23,"Repos using AI-agent configs","300k+ public repos set up for AI coding agents: qualified users, not stated needs. Engage in their projects; don't cold-message.",["ai"],"GitHub","Medium-high risk","fix"],
+[24,"Inactive Meetup groups","Local groups with members but no events in 90 days: organizers who need a venue. The API needs a paid plan, so search by hand.",["ev"],"Event platforms","Medium risk","fix"],
+[25,"Product Hunt launches","Makers on launch day asking how to get their first users. The API bans commercial use, so read by hand.",["b2b"],"Launch sites","Medium risk","fix"],
+[26,"New trademark filings","Local businesses filing trademarks for entertainment or restaurants: a brand about to launch. Data access not yet confirmed.",["ev","b2b"],"Public records","Low risk","unc"],
+[27,"Big-conference side events","Side events around Houston's CERAWeek that still say \"venue TBA\". 2027 dates not yet confirmed.",["ev","inv"],"Event listings","Medium risk","unc"],
+[28,"Weekly new companies","Texas sells a weekly file of newly formed companies (about $20). The order page moved; not yet confirmed.",["b2b","ev"],"Public records","Low risk","unc"],
+[29,"Local press releases","\"Closes funding\" or \"appoints VP\" releases with a local dateline. Feeds not yet checked.",["inv","b2b"],"News","Low risk","unc"],
+[2,"Windows help-forum posts","\"Thumbnails not showing\" questions. Q&A sites had none in 90 days; only keyword alerts on Reddit remain worth it.",["thumb"],"Forums","Medium risk","drop"]
+];
+const order={live:0,works:1,fix:2,unc:3,drop:4};
+let fit="all",st="all";
+function chips(el,map,set,cur){el.querySelectorAll("button").forEach(b=>b.remove());
+ [["all","All"],...Object.entries(map)].forEach(([k,v])=>{const b=document.createElement("button");b.textContent=v;if(k===cur)b.className="on";b.onclick=()=>{set(k);render()};el.appendChild(b)})}
+function render(){
+ chips(document.getElementById("ff"),FITS,k=>fit=k,fit);
+ chips(document.getElementById("fs"),ST,k=>st=k,st);
+ const rows=P.filter(p=>(fit==="all"||p[3].includes(fit))&&(st==="all"||p[6]===st)).sort((a,b)=>order[a[6]]-order[b[6]]);
+ document.getElementById("count").textContent=rows.length+" of "+P.length+" plays";
+ document.getElementById("list").innerHTML=rows.map(p=>`<div class="item"><h3><span class="num">#${p[0]}</span>${p[1]} <span class="s ${p[6]}">${ST[p[6]]}</span></h3><p>${p[2]}</p><div class="tags">${p[3].map(f=>`<span class="t">${FITS[f]}</span>`).join("")}<span class="t">${p[4]}</span><span class="r">${p[5]}</span></div></div>`).join("");
+}
+render();
+</script>
 </body>
 </html>
