@@ -51,7 +51,7 @@ PRODUCTS = {
 # Researched but not pushed yet (owner, 2026-12-02): kept in the private log only.
 HOLD = {"devwebui", "mgai", "mcpmypc"}
 
-STATUS = {"live", "works", "fix", "unc", "drop"}
+STATUS = {"live", "works", "fix", "unc", "held", "drop"}
 
 
 def slim(p):
@@ -70,6 +70,7 @@ def slim(p):
         "mo": v.get("y1_mid_with_offer", v.get("y1_mid", 0)), "ceil": v.get("ceiling_3y_usd", 0),
         "days": v.get("days_to_first_dollar", 0), "hrs": v.get("hours_per_week", 0), "math": v.get("math", ""),
         "new": p.get("round") == d.get("latest_round", 6),
+        "rule": p.get("ruling_conflict", ""), "earlier": p.get("origin") == "earlier work",
     }
 
 
@@ -104,6 +105,7 @@ out = (T.replace("__DATA__", J(rows)).replace("__OFFERS__", J(offer_rows)).repla
        .replace("__NEW__", str(sum(r["new"] for r in rows))).replace("__NPROD__", str(len({k for r in rows for k in r["p"]})))
        .replace("__TOP10__", f"${sum(r['mid'] for r in top10):,.0f}").replace("__TOP10O__", f"${sum(r['mo'] for r in top10):,.0f}")
        .replace("__UNBLOCK__", markdown.markdown(d.get("unblock_md", "").replace("- [ ] ", "- <input type=\"checkbox\"> "), extensions=["tables"]))
+       .replace("__EARLIER__", markdown.markdown(d.get("earlier_md", ""), extensions=["tables"]))
        .replace("__SYNTH__", synth_html))
 open(sys.argv[2], "w", encoding="utf-8").write(out)
 print("rows", len(rows), "held product plays", n_hold, "untagged", len(held), "offers", len(offer_rows))

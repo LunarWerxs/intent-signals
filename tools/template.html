@@ -34,6 +34,7 @@ select{font:inherit;font-size:14px;color:var(--fg);background:var(--card);border
 .score.hot b{color:var(--gold)}
 .item h3{font-size:16px;margin:0;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
 .item h3 .num{color:var(--mut);font-weight:500;font-size:13px}
+.rc{font-size:13px;color:var(--bad)}
 .new{font-size:11px;font-weight:700;color:#fff;background:var(--acc);border-radius:4px;padding:0 5px}
 .item p{margin:0}
 .money{font-size:14px}
@@ -44,7 +45,7 @@ select{font:inherit;font-size:14px;color:var(--fg);background:var(--card);border
 .pr{font-size:12px;font-weight:600;border:1px solid var(--acc);color:var(--acc);border-radius:6px;padding:0 7px}
 .ch{font-size:12px;font-weight:600;color:#fff;border-radius:6px;padding:1px 8px;background:var(--cc)}
 .s{font-size:12px;font-weight:600;border:1px solid currentColor;border-radius:99px;padding:0 8px;white-space:nowrap}
-.s.live{color:var(--ok)}.s.works{color:var(--ok2)}.s.fix{color:var(--warn)}.s.unc{color:var(--mut)}.s.drop{color:var(--bad)}
+.s.live{color:var(--ok)}.s.works{color:var(--ok2)}.s.fix{color:var(--warn)}.s.unc{color:var(--mut)}.s.held{color:var(--warn)}.s.drop{color:var(--bad)}
 .r{font-size:12px;border-radius:6px;padding:1px 7px;border:1px dashed var(--line)}
 details{margin-top:4px;font-size:13px;color:var(--mut)}
 details summary{cursor:pointer}
@@ -80,10 +81,10 @@ section[data-tab].on{display:block}
 <h1>Intent Signals: TL;DR</h1>
 <p class="meta">Updated __UPDATED__ · every play checked against its live source, priced, and scored by three independent judges</p>
 
-<nav class="tabs" id="tabs"><a href="#plays">Plays</a><a href="#plan">The plan</a><a href="#unblock">Unblock list</a><a href="#offers">Offers per product</a><a href="#rules">Rules and dead ends</a></nav>
+<nav class="tabs" id="tabs"><a href="#plays">Plays</a><a href="#plan">The plan</a><a href="#unblock">Unblock list</a><a href="#offers">Offers per product</a><a href="#earlier">Earlier work</a><a href="#rules">Rules and dead ends</a></nav>
 
 <section data-tab="plays">
-<p class="big">Places where buyers, users or donors show, in public and with a date on it, that they need something now. Scores out of 10 blend money (45%), speed (30%) and edge (25%). Plays under 5 are hidden until you ask; cut plays are under Status: Dropped.</p>
+<p class="big">Places where buyers, users or donors show, in public and with a date on it, that they need something now. Scores out of 10 blend money (45%), speed (30%) and edge (25%). Plays under 5 are hidden until you ask. Plays paused by your own rulings are under Status: Held; cut plays under Dropped.</p>
 <div class="kpis">
 <div class="kpi"><b>__TOP10__</b><span>year 1, top 10 plays at today's prices</span></div>
 <div class="kpi"><b>__TOP10O__</b><span>the same top 10 with the recommended offers</span></div>
@@ -114,6 +115,10 @@ section[data-tab].on{display:block}
 <div class="tw"><table id="offers"></table></div>
 </section>
 
+<section data-tab="earlier">
+<div class="synth">__EARLIER__</div>
+</section>
+
 <section data-tab="rules">
 <h2>Lines not to cross</h2>
 <ul class="dead">
@@ -135,7 +140,7 @@ section[data-tab].on{display:block}
 <script>
 const P=__DATA__, OF=__OFFERS__, PRODS=__PRODUCTS__;
 const PN=Object.fromEntries(PRODS.map(([k,n])=>[k,n]));
-const ST={live:"Proven live",works:"Works",fix:"Works with a fix",unc:"Unconfirmed",drop:"Dropped"};
+const ST={live:"Proven live",works:"Works",fix:"Works with a fix",unc:"Unconfirmed",held:"Held by your ruling",drop:"Dropped"};
 const CH={gh:["GitHub","#7c4dcc"],forum:["Forums","#d9690d"],social:["Social","#2f7fd8"],market:["Marketplaces & platforms","#c22566"],msg:["Direct message or email","#0b8a8a"],irl:["Phone or in person","#2f9343"],own:["Your own site or tool","#6b5b3e"],partner:["Partnerships","#5c6bc0"]};
 const SORT={k:"Killer score",mo:"Year-1 value with offer",mid:"Year-1 value today",ceil:"3-year ceiling",days:"Fastest cash"};
 const money=n=>!n?"$0":n>=1e6?"$"+(n/1e6).toFixed(n>=1e7?0:1)+"M":n>=1e3?"$"+Math.round(n/1e3)+"k":"$"+Math.round(n);
@@ -153,15 +158,15 @@ window.addEventListener("hashchange",tab);tab();
 fill("fo",Object.entries(SORT));
 function render(){
  const fm=+document.getElementById("fm").value,fp=document.getElementById("fp").value,fc=document.getElementById("fc").value,fs=document.getElementById("fs").value,so=document.getElementById("fo").value;
- const base=P.filter(p=>(fp==="all"||p.p.includes(fp))&&(fc==="all"||p.w.includes(fc))&&(fs==="all"?p.st!=="drop":p.st===fs));
+ const base=P.filter(p=>(fp==="all"||p.p.includes(fp))&&(fc==="all"||p.w.includes(fc))&&(fs==="all"?(p.st!=="drop"&&p.st!=="held"):p.st===fs));
  const rows=base.filter(p=>p.k>=fm)
   .sort((a,b)=>so==="days"?((a.days||999)-(b.days||999)):(b[so]-a[so]));
  document.getElementById("count").textContent=rows.length+" of "+P.length+" plays";
  const hid=base.length-rows.length, mb=document.getElementById("more"); mb.hidden=!hid; mb.textContent="Show "+hid+" more play"+(hid===1?"":"s")+" scoring under "+fm;
  document.getElementById("list").innerHTML=rows.map(p=>{const c=CH[p.w[0]]||["","#999"];return `<div class="item" style="--c1:${c[1]}">
 <div class="score ${p.k>=7.5?"hot":""}"><b>${(+p.k).toFixed(1)}</b><small>/10 killer</small></div>
-<h3><span class="num">#${p.id}</span>${esc(p.t)} ${p.new?'<span class="new">NEW</span>':""} <span class="s ${p.st}">${ST[p.st]}</span></h3>
-<p>${esc(p.d)}</p>
+<h3><span class="num">#${p.id}</span>${esc(p.t)} ${p.new?'<span class="new">NEW</span>':""}${p.earlier?'<span class="t">from earlier work</span>':""} <span class="s ${p.st}">${ST[p.st]}</span></h3>
+<p>${esc(p.d)}</p>${p.rule?`<p class="rc">⚠ Conflicts with your ruling: ${esc(p.rule)}</p>`:""}
 <p class="money">Year 1: <b>${money(p.mid)}</b> <span class="m">(${money(p.lo)} to ${money(p.hi)})</span>${p.mo>p.mid?` · with offer <b>${money(p.mo)}</b>`:""} · 3-yr ceiling <b>${money(p.ceil)}</b> · first $ in ~${p.days||"?"} days · ~${p.hrs||"?"} h/week</p>
 <div class="tags">${p.p.map(k=>`<span class="pr">${esc(PN[k]||k)}</span>`).join("")}${p.w.map(w=>CH[w]?`<span class="ch" style="--cc:${CH[w][1]}">${CH[w][0]}</span>`:"").join("")}<span class="t">${esc(p.src).slice(0,60)}</span><span class="r">${esc(p.r)}</span></div>
 <details><summary>Scores and math</summary>Money ${p.m}/10 · Speed ${p.sp}/10 · Edge ${p.e}/10. ${esc(p.why)}<br>${esc(p.math)}</details>
