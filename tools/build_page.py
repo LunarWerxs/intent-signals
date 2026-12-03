@@ -69,7 +69,7 @@ def slim(p):
         "lo": v.get("y1_low", 0), "mid": v.get("y1_mid", 0), "hi": v.get("y1_high", 0),
         "mo": v.get("y1_mid_with_offer", v.get("y1_mid", 0)), "ceil": v.get("ceiling_3y_usd", 0),
         "days": v.get("days_to_first_dollar", 0), "hrs": v.get("hours_per_week", 0), "math": v.get("math", ""),
-        "new": p.get("round") == 6,
+        "new": p.get("round") == d.get("latest_round", 6),
     }
 
 
@@ -94,7 +94,7 @@ for o in offer_rows:
     o["now"] = first if len(first) <= 140 else first[:137].rstrip() + "..."
 prod_list = [[k, n, g] for k, (n, g) in PRODUCTS.items()]
 top10 = sorted(rows, key=lambda r: -r["k"])[:10]
-plan_md = d.get("synthesis_r6_public", "")
+plan_md = d.get("plan_public_latest", "") or d.get("synthesis_r6_public", "")
 plan_md += "\n\n" + (d.get("synthesis_public") or d.get("synthesis", ""))
 synth_html = markdown.markdown(plan_md, extensions=["tables"])
 J = lambda x: json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
