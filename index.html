@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Intent-Signal Customer Acquisition: TL;DR</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--mut:#6b6a66;--line:#e4e1da;--card:#fff;--acc:#b4532a;--ok:#2f7a4a;--warn:#a5661b;--bad:#a83232}
+@media (prefers-color-scheme:dark){:root{--bg:#161615;--fg:#ecebe6;--mut:#a09e97;--line:#2e2d2a;--card:#1e1e1c;--acc:#e08a5e;--ok:#6cc08b;--warn:#e0aa5e;--bad:#e07a7a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1060px;margin:0 auto;padding:32px 20px 80px}
+h1{font-size:28px;margin:0 0 4px}
+h2{font-size:21px;margin:44px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
+h3{font-size:17px;margin:26px 0 6px}
+p{margin:8px 0}
+.meta{color:var(--mut);font-size:14px}
+.lead{font-size:18px}
+a{color:var(--acc)}
+nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 0;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.card b.n{display:block;font-size:26px;line-height:1.1}
+.card span{color:var(--mut);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:10px 0}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mut);font-weight:600}
+tr:last-child td{border-bottom:0}
+.tw{overflow-x:auto}
+code{font:13px/1.4 ui-monospace,Consolas,monospace;background:color-mix(in srgb,var(--line) 60%,transparent);padding:1px 4px;border-radius:4px;word-break:break-word}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;font:13px/1.45 ui-monospace,Consolas,monospace}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.v{color:var(--ok)}.c{color:var(--warn)}.d{color:var(--bad)}.u{color:var(--mut)}
+.pb{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:8px;padding:6px 18px 12px;margin:16px 0}
+.pb dl{display:grid;grid-template-columns:130px 1fr;gap:6px 14px;margin:10px 0}
+.pb dt{color:var(--mut);font-size:14px}
+.pb dd{margin:0}
+@media (max-width:640px){.pb dl{grid-template-columns:1fr}.pb dt{margin-top:6px}}
+ol li,ul li{margin:4px 0}
+footer{margin-top:50px;color:var(--mut);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Intent-Signal Customer Acquisition: TL;DR</h1>
+<p class="meta">Updated 2 December 2026 · Round 3 of an ongoing research log · 29 plays audited, top 5 run on live data</p>
+<nav><a href="#tldr">TL;DR</a><a href="#playbooks">Playbooks (live)</a><a href="#plays">All 29 plays</a><a href="#audit">Audit notes</a><a href="#rules">Rules of the road</a><a href="#origin">Where this came from</a><a href="#log">Changelog</a></nav>
+
+<h2 id="tldr">TL;DR</h2>
+<p class="lead">The best leads have just said in public, with a timestamp, that they need what you sell. Find them within hours, quote their own words, and the message reads as a well-timed introduction instead of a cold pitch.</p>
+<ul>
+<li><b>The post qualifies the lead.</b> "Can anyone recommend a…", "alternative to…", a new liquor-license application, a falling bar tab: each is a need with a name and a date on it.</li>
+<li><b>Speed is the edge.</b> Reply while the need is fresh: hours for posts, days for filings.</li>
+<li><b>Public beats private.</b> A helpful reply in the thread, with "I make this" said openly, is safer and often works better than a DM.</li>
+<li><b>Live data beat theory.</b> Round 3 ran the top five plays on 2 Dec 2026. Two were far stronger than expected, one was dead.</li>
+</ul>
+
+<div class="cards">
+<div class="card"><b class="n">96</b><span>Houston venues whose October bar sales fell 25%+ from last year: ready-made "slow nights" hosts</span></div>
+<div class="card"><b class="n">225</b><span>Houston venues selling alcohol this October that weren't a year ago</span></div>
+<div class="card"><b class="n">64</b><span>Houston liquor-license applications in the last 30 days, the newest filed 1 Dec</span></div>
+<div class="card"><b class="n">77 👍</b><span>on a PSD/AI thumbnail request Microsoft has left open since 2020</span></div>
+<div class="card"><b class="n">0</b><span>Windows thumbnail questions on SuperUser or Stack Overflow in 90 days: that play is dropped</span></div>
+</div>
+
+<h3>Run first, in this order</h3>
+<ol>
+<li><b>Houston venue signals</b> (bar-sales dips, new liquor licenses, new permits): highest volume, free state data, low risk.</li>
+<li><b>Open GitHub thumbnail requests</b> on PowerToys and similar: one public comment reaches every subscriber of a years-old request.</li>
+<li><b>Competitor launch threads on Hacker News</b> for agent tooling: two rival multi-agent launches in the last 2 days alone.</li>
+<li><b>Insider stock sales</b>: works, but run it for a week to measure the Houston yield before relying on it.</li>
+</ol>
+
+<h2 id="playbooks">Playbooks: the top five, run live on 2 Dec 2026</h2>
+<p>Each playbook gives the exact query, what came back today, the message, and the routine. Counts are from the live sources on 2 Dec 2026.</p>
+
+<div class="pb">
+<h3>1. Houston venue signals <span class="pill v">Verified · strongest</span></h3>
+<dl>
+<dt>Fits</dt><dd>An events platform that needs venues and hosts.</dd>
+<dt>Three feeds</dt><dd>
+<b>Bar-sales dips:</b> Texas <a href="https://data.texas.gov/resource/naix-2893.json">Mixed Beverage Gross Receipts</a>, monthly, one row per licensed venue with name, address and total sales.<br>
+<b>New liquor licenses:</b> <a href="https://data.texas.gov/resource/mxm5-tdpj.json">TABC pending applications</a>, updated daily.<br>
+<b>New businesses:</b> <a href="https://data.texas.gov/resource/jrea-zgmq.json">Active sales-tax permits</a>, with industry code (NAICS) and issue date.</dd>
+<dt>Today's numbers</dt><dd>
+October 2026 (latest complete month):
+<ul>
+<li>96 venues that sold $20k+ last October are down 25% or more, and still open.</li>
+<li>141 venues fell three months in a row (Aug → Sep → Oct), 20%+ in total.</li>
+<li>225 venues reported sales this October but not a year ago.</li>
+<li>760 venues sold under $15k in the month.</li>
+</ul>
+Licenses: 64 Houston applications since 1 Nov, the newest on 1 Dec.<br>
+Permits: 236 new Houston permits since 25 Oct in food, drink, arts and venue codes, including 14 new bars (722410), 11 artists and performers (711510), 4 event planners (561920) and 3 event-space lessors (531120).</dd>
+<dt>Watch out</dt><dd>November bar sales are only partly in (25 of ~2,750 venues on 2 Dec). Use the previous full month; the next one is complete around the 25th.</dd>
+<dt>Message</dt><dd>
+Sales dip: <i>"We bring a ready group to venues on slow weeknights, at no cost to you. Want to host one in January?"</i> Never mention their numbers.<br>
+New license or permit: <i>"Congrats on opening. Want a launch night with a crowd already booked?"</i><br>
+Event planners are partners, not hosts: offer co-hosting.</dd>
+<dt>Routine</dt><dd>Mondays: pull new licenses and permits from the last 7 days. Around the 25th: pull the month's dips. Call or visit first, since bars answer phones better than email. Send one follow-up, then stop.</dd>
+</dl>
+<pre>GET https://data.texas.gov/resource/mxm5-tdpj.json
+  ?$where=upper(city)='HOUSTON' AND submission_date>'2026-11-01'
+  &$order=submission_date DESC
+
+GET https://data.texas.gov/resource/naix-2893.json
+  ?$where=location_city='HOUSTON' AND obligation_end_date_yyyymmdd='2026-10-31T00:00:00'
+  &$select=tabc_permit_number,location_name,location_address,total_receipts&$limit=5000
+  (then compare against the same month last year)</pre>
+</div>
+
+<div class="pb">
+<h3>2. Open GitHub thumbnail requests <span class="pill v">Verified</span></h3>
+<dl>
+<dt>Fits</dt><dd>A Windows Explorer thumbnail extension.</dd>
+<dt>Why it works</dt><dd>Everyone who commented on an issue, or subscribed to it, gets notified of a new comment. One honest, useful comment reaches dozens of people who asked for exactly this, in public and within GitHub's rules.</dd>
+<dt>Today's targets</dt><dd>
+<div class="tw"><table>
+<tr><th>Issue</th><th>Asks for</th><th>👍</th><th>Comments</th><th>Last activity</th></tr>
+<tr><td><a href="https://github.com/microsoft/PowerToys/issues/4824">PowerToys #4824</a></td><td>PSD, PSB, AI previews</td><td>77</td><td>30</td><td>May 2025</td></tr>
+<tr><td><a href="https://github.com/microsoft/PowerToys/issues/16762">PowerToys #16762</a></td><td>EXR, HDR thumbnails</td><td>29</td><td>22</td><td>open</td></tr>
+<tr><td><a href="https://github.com/microsoft/PowerToys/issues/26283">PowerToys #26283</a></td><td>Photoshop in Peek</td><td>21</td><td>0</td><td>Oct 2024</td></tr>
+<tr><td><a href="https://github.com/microsoft/PowerToys/issues/5377">PowerToys #5377</a></td><td>Animated GIF thumbnails</td><td>18</td><td>19</td><td>open</td></tr>
+<tr><td><a href="https://github.com/microsoft/PowerToys/issues/3990">PowerToys #3990</a></td><td>HEIC, WEBP</td><td>13</td><td>12</td><td>Oct 2026</td></tr>
+<tr><td><a href="https://github.com/microsoft/PowerToys/issues/13419">PowerToys #13419</a></td><td>EPS previews</td><td>7</td><td>7</td><td>Feb 2025</td></tr>
+</table></div>
+PowerToys has 188 thumbnail issues in total. Microsoft's built-in thumbnails cover only SVG, PDF, G-code, STL and QOI.</dd>
+<dt>Competitors</dt><dd>ArcThumb (63★, active), ai-psd-thumbnails (23★), ExplorerLens (19★). Their issue trackers are the next pass.</dd>
+<dt>Message</dt><dd><i>"If you need this today: [tool] adds PSD/PSB/AI thumbnails to Explorer, free and open source. Disclosure: I maintain it."</i> Comment only where the tool really handles that format, once per issue.</dd>
+<dt>Routine</dt><dd>One pass over the six issues above, then watch them for new comments. Monthly: search <code>repo:microsoft/PowerToys is:issue thumbnail</code> sorted by reactions.</dd>
+</dl>
+</div>
+
+<div class="pb">
+<h3>3. Competitor launch threads on Hacker News <span class="pill c">Changed</span></h3>
+<dl>
+<dt>Fits</dt><dd>AI-agent and multi-agent developer tooling.</dd>
+<dt>What the data showed</dt><dd>Searching raw phrases is mostly noise. "Alternative to" had 71 hits in 7 days, nearly all off-topic, and "is there a tool" had 0. The real signal was elsewhere: two rival multi-agent harness launches ("Show HN") in the last 2 days, plus 8 mentions of "claude code subagents" in a week.</dd>
+<dt>New method</dt><dd>Watch Show HN posts in your category and read their comments. "Does it support…", "how is this different from…" and "I tried X but…" are buyers comparing options right now.</dd>
+<dt>Query</dt><dd><code>hn.algolia.com/api/v1/search_by_date?tags=show_hn&amp;query=agent</code> plus <code>tags=comment&amp;query="claude code"</code>. Free, about 10,000 requests per hour.</dd>
+<dt>Message</dt><dd>Answer the commenter's actual question; mention your tool only if it does the thing they asked about; say you made it.</dd>
+<dt>Routine</dt><dd>Daily, 10 minutes. Reply the same day, since HN threads go quiet after about 24 hours.</dd>
+</dl>
+</div>
+
+<div class="pb">
+<h3>4. Windows help-forum posts <span class="pill d">Dropped as a live signal</span></h3>
+<dl>
+<dt>What the data showed</dt><dd>No questions about PSD, HEIC, RAW, SVG or Explorer thumbnails on SuperUser or Stack Overflow in the last 90 days. In all of SuperUser's history: 14 PSD, 7 HEIC, 56 "thumbnails not showing".</dd>
+<dt>What still works</dt><dd>Answer those old questions once. They rank in Google for years, so a good answer keeps catching searchers. Move live monitoring to Reddit and Microsoft Q&amp;A through F5Bot keyword alerts.</dd>
+</dl>
+</div>
+
+<div class="pb">
+<h3>5. Insider stock sales <span class="pill c">Works · measure first</span></h3>
+<dl>
+<dt>Fits</dt><dd>Investor and business-owner networking events.</dd>
+<dt>What the data showed</dt><dd>About one hour of SEC filings (49 Form 4s): 7 had open-market sales (code S), 2 of them by Texas-based insiders. December is heavy on stock grants (34 of 49), which aren't liquidity events.</dd>
+<dt>How</dt><dd><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&amp;type=4&amp;owner=only&amp;output=atom&amp;count=100">EDGAR live feed</a> → each filing's raw <code>ownership.xml</code> (skip the <code>xslF345</code> copy) → keep transaction code S → filter the owner's city and state. Send a named User-Agent and stay under 10 requests per second.</dd>
+<dt>Message</dt><dd>An invitation through business channels: <i>"We host a small room of Houston founders and investors."</i> Never mention the sale.</dd>
+<dt>Next step</dt><dd>Run it daily for one week and count Houston-area sellers before investing more. Event invitations that touch fundraising need a lawyer's look (see Rules).</dd>
+</dl>
+</div>
+
+<h2 id="plays">All 29 plays</h2>
+<p>Sorted best first within each round. <span class="pill v">Verified</span> works as described · <span class="pill c">Changed</span> works with the noted fix · <span class="pill d">Dropped</span> · <span class="pill u">Unconfirmed</span> not yet tested.</p>
+
+<h3>Round 1</h3>
+<div class="tw"><table>
+<tr><th>#</th><th>Play</th><th>Signal</th><th>How to get it</th><th>Grey level</th><th>Status</th></tr>
+<tr><td>7</td><td>New Texas businesses</td><td>New permits, pending liquor licenses</td><td>data.texas.gov open APIs (see Playbook 1)</td><td>Low</td><td><span class="pill v">Verified</span></td></tr>
+<tr><td>5</td><td>"Alternative to" posts</td><td>"Is there a tool…", "alternative to X"</td><td>HN Algolia API; F5Bot for Reddit. Raw phrases are noisy: watch launch threads (Playbook 3)</td><td>Low if you disclose</td><td><span class="pill c">Changed</span></td></tr>
+<tr><td>2</td><td>Help-forum posts</td><td>"Thumbnails not showing"</td><td>Stack Exchange has 0 in 90 days; use F5Bot for Reddit and Microsoft Q&amp;A</td><td>Medium</td><td><span class="pill c">Changed</span></td></tr>
+<tr><td>3</td><td>Competitor outages</td><td>"Is X down?"</td><td>Status-page feeds: add <code>/history.rss</code> (free). Downdetector API is enterprise only; X API is paid</td><td>Low</td><td><span class="pill c">Changed</span></td></tr>
+<tr><td>8</td><td>New fundraisers</td><td>Daily Form D filings</td><td>EDGAR current-filings feed (filter out other forms)</td><td>Low data risk; securities flag</td><td><span class="pill c">Changed</span></td></tr>
+<tr><td>1</td><td>Competitor won't-fix issues</td><td>Requests closed "not planned" or stale</td><td>GitHub: <code>is:issue is:closed reason:"not planned" repo:owner/name</code></td><td>High if you email; low if you reply in public</td><td><span class="pill c">Changed</span></td></tr>
+<tr><td>6</td><td>Job postings</td><td>Hiring for what your product does</td><td>Greenhouse and Lever public job boards; Adzuna API. No Indeed or LinkedIn API</td><td>Low via APIs</td><td><span class="pill c">Changed</span></td></tr>
+<tr><td>11</td><td>Dead websites</td><td>Listed on Maps, site down or SSL expired</td><td>Places API website field (~$35 per 1,000) + own check + Wayback CDX</td><td>Medium</td><td><span class="pill c">Changed</span></td></tr>
+<tr><td>9</td><td>Forced migrations</td><td>Fee changes, acquisitions, shutdowns</td><td>Announcement threads. Confirmed: Meetup organizer pricing change (Jun 2024); Bending Spoons deal to buy Eventbrite (~$500M)</td><td>Low</td><td><span class="pill c">Changed</span></td></tr>
+<tr><td>10</td><td>YouTube comments</td><td>"How do you do X?"</td><td>YouTube Data API, 10,000 units/day free</td><td>Medium-high: no outreach lists</td><td><span class="pill c">Changed</span></td></tr>
+<tr><td>4</td><td>Fresh bad reviews</td><td>1–2 star competitor reviews</td><td>No public API for G2, Capterra, Trustpilot: read by hand</td><td>High if scraped</td><td><span class="pill c">Changed</span></td></tr>
+<tr><td>12</td><td>Posts with a budget</td><td>"Hiring for X, budget $Y"</td><td>Upwork RSS ended Aug 2024: use saved searches. F5Bot for r/forhire</td><td>High off-platform</td><td><span class="pill c">Changed</span></td></tr>
+</table></div>
+
+<h3>Round 2</h3>
+<div class="tw"><table>
+<tr><th>#</th><th>Play</th><th>Fits</th><th>How to get it</th><th>Grey level</th><th>Status</th></tr>
+<tr><td>13</td><td>Liquor-receipts dip</td><td>Event venues</td><td>Mixed-beverage receipts dataset (Playbook 1)</td><td>Low</td><td><span class="pill v">Verified</span></td></tr>
+<tr><td>14</td><td>Open PowerToys requests</td><td>Thumbnail tools</td><td>GitHub issues (Playbook 2)</td><td>Low</td><td><span class="pill v">Verified</span></td></tr>
+<tr><td>15</td><td>Rate-limit threads</td><td>Agent tooling</td><td>HN comment search: volume is low (1–2 a week); fold into Playbook 3</td><td>Low</td><td><span class="pill c">Changed</span></td></tr>
+<tr><td>16</td><td>Retired model IDs in code</td><td>Agent tooling</td><td>GitHub code search for an exact retired ID; dates on Anthropic's deprecations page</td><td>Medium: open real fixes only</td><td><span class="pill v">Verified</span></td></tr>
+<tr><td>17</td><td>Insider stock sales</td><td>Investor events</td><td>EDGAR Form 4 (Playbook 5)</td><td>Low data risk</td><td><span class="pill c">Changed</span></td></tr>
+<tr><td>18</td><td>Bluesky keywords</td><td>Agent tooling, thumbnails</td><td>Jetstream live stream + own filter, or <code>api.bsky.app</code> search</td><td>Low-medium</td><td><span class="pill c">Changed</span></td></tr>
+<tr><td>19</td><td>VS Code extension reviews</td><td>Agent tooling</td><td>Undocumented Marketplace reviews endpoint (works)</td><td>Medium</td><td><span class="pill c">Changed</span></td></tr>
+<tr><td>20</td><td>New Stack Overflow questions</td><td>Agent tooling</td><td>Stack Exchange API by tag; 300/day free</td><td>Low</td><td><span class="pill c">Changed</span></td></tr>
+<tr><td>21</td><td>New certificates</td><td>Event venues</td><td>crt.sh (slow, sometimes errors)</td><td>Low</td><td><span class="pill c">Changed</span></td></tr>
+<tr><td>22</td><td>Affinity switchers</td><td>Thumbnail tools</td><td>Alerts on "affinity" + "thumbnail". Affinity's new <code>.af</code> files may lack Explorer previews: worth testing as a feature</td><td>Low</td><td><span class="pill c">Changed</span></td></tr>
+<tr><td>23</td><td>Repos using agent configs</td><td>Agent tooling</td><td>GitHub code search <code>path:.claude/agents</code> (314k matches)</td><td>Medium-high</td><td><span class="pill c">Changed</span></td></tr>
+<tr><td>24</td><td>Inactive Meetup groups</td><td>Event venues</td><td>By hand; API needs Meetup Pro</td><td>Medium</td><td><span class="pill c">Changed</span></td></tr>
+<tr><td>25</td><td>Product Hunt launches</td><td>Lead platform</td><td>By hand only: API bans commercial use</td><td>Medium</td><td><span class="pill c">Changed</span></td></tr>
+<tr><td>26</td><td>New trademark filings</td><td>Event venues</td><td>USPTO bulk data (API key needed)</td><td>Low</td><td><span class="pill u">Unconfirmed</span></td></tr>
+<tr><td>27</td><td>CERAWeek side events</td><td>Event venues, investor events</td><td>Search Luma and Eventbrite by hand; 2027 dates unconfirmed</td><td>Medium</td><td><span class="pill u">Unconfirmed</span></td></tr>
+<tr><td>28</td><td>Weekly new Texas companies</td><td>Lead platform</td><td>Texas SOS bulk file (~$20/week), moved to SOSPortal</td><td>Low</td><td><span class="pill u">Unconfirmed</span></td></tr>
+<tr><td>29</td><td>Local press releases</td><td>Investor events</td><td>Newswire RSS feeds</td><td>Low</td><td><span class="pill u">Unconfirmed</span></td></tr>
+</table></div>
+<p class="meta">Dead ends: Eventbrite's public event search API (shut 2019) · Luma's API (own calendar only) · GummySearch (closed Nov 2025) · FEC donor lists (illegal for commercial use).</p>
+
+<h2 id="audit">Audit notes</h2>
+<ul>
+<li><b>Round 3 (live runs):</b> Houston venue data far larger than expected. Stack Exchange thumbnail questions: none in 90 days, dropped. HN phrase search: noise, replaced by launch-thread watching. Form 4: 14% of filings in a sample hour were sales; Houston yield still unmeasured.</li>
+<li><b>Upwork RSS</b> ended 20 Aug 2024. <b>Reddit API</b> needs approval since Nov 2025; F5Bot replaces it. <b>X API</b> has no free tier.</li>
+<li><b>Eventbrite</b> removed organizer fees in Sept 2024; it did not raise them.</li>
+<li><b>GitHub</b> search syntax is <code>reason:"not planned"</code>; emailing people from commit addresses breaks GitHub's rules.</li>
+<li><b>Bluesky</b>: <code>public.api.bsky.app</code> search returned 403; <code>api.bsky.app</code> works.</li>
+<li><b>EDGAR</b>: the Form 4 index links two XML files; only the raw <code>ownership.xml</code> holds transaction codes.</li>
+</ul>
+
+<h2 id="rules">Rules of the road</h2>
+<p>The grey area is mostly platform terms of service, not the law. A few lines are the law, and those are hard stops.</p>
+<h3>Hard stops (law)</h3>
+<ul>
+<li><b>Email follows CAN-SPAM, business to business included.</b> Per the <a href="https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business">FTC guide</a>: honest headers and subjects, a postal address, a working opt-out honored within 10 business days. Fines up to $53,088 per email.</li>
+<li><b>Never use political-donor lists.</b> Federal law bars <a href="https://www.fec.gov/updates/sale-or-use-contributor-information">commercial use of FEC contributor data</a>.</li>
+<li><b>Investor-event marketing can raise securities questions.</b> Under Rule 506(b) a company raising money may not advertise; <a href="https://www.sec.gov/smallbusiness/rule506c">Rule 506(c)</a> allows it with verified accredited investors. Have a lawyer check invitations that touch fundraising. A flag, not legal advice.</li>
+</ul>
+<h3>Terms-of-service edges (grey)</h3>
+<ul>
+<li><b>LinkedIn:</b> automated scraping breaks its <a href="https://www.linkedin.com/legal/user-agreement">user agreement</a>; LinkedIn won its breach-of-contract case against hiQ in 2022. Reading by hand is fine.</li>
+<li><b>GitHub:</b> the <a href="https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies">acceptable-use policy</a> bans using GitHub data for unsolicited email. Public replies and real fixes are fine.</li>
+<li><b>Reddit, Stack Exchange, Hacker News:</b> disclose that you make it, answer first, never template.</li>
+<li><b>Upwork:</b> moving a client off-platform before a contract can close your account.</li>
+</ul>
+<p><b>House rules:</b> one person, one message, quoting their own words. Reply in public where you can. One follow-up, then stop. Keep a do-not-contact list and check it before every send.</p>
+
+<h2 id="origin">Where this came from</h2>
+<p>A <a href="https://x.com/dimitarangg/status/2128154765704003599">post by Dimitar Angelov</a> on X (2 Dec 2026, ~18.6k views) describes someone reading LinkedIn comments under ~110 niche creators every morning, finding "can anyone recommend a…" posts under 4 hours old, and sending a two-line message quoting the comment. Claimed month: 900 leads → 120 replies (40%) → 22 calls → 8 deals → $48,000. The post doubles as an ad for a scraping tool and none of its numbers can be checked; the method itself works by hand.</p>
+
+<h2 id="log">Changelog</h2>
+<div class="tw"><table>
+<tr><th>Date</th><th>Change</th></tr>
+<tr><td>2 Dec 2026</td><td>Round 3: top five plays run on live data, playbooks written. Venue data promoted to #1; Stack Exchange dropped; HN method changed to launch-thread watching</td></tr>
+<tr><td>2 Dec 2026</td><td>Round 2: 17 new plays, tested live. 6 verified, 7 changed, 4 unconfirmed</td></tr>
+<tr><td>2 Dec 2026</td><td>Round 1: 12 plays audited. 2 verified, 10 changed</td></tr>
+</table></div>
+
+<footer>Research log, updated in place as work continues. Sources are linked where used; counts are from live queries on the date shown.</footer>
+</main>
+</body>
+</html>
