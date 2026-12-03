@@ -1,7 +1,7 @@
-"""Build the public TL;DR page from the workflow result.
+"""Build the public intent-signals page (round 5+: per-product tags, offers, dropdown filters).
 
-Usage: python build_page.py data.json out/index.html
-data.json = {"final": [...plays...], "synthesis": "markdown", "updated": "2 Dec 2026", "counts": {...}}
+Usage: python build_page.py result.json index.html template.html
+result.json = workflow result {final:[...], offers:[...], synthesis:"md"} plus optional "updated".
 """
 import html
 import json
@@ -9,52 +9,91 @@ import sys
 
 import markdown
 
-data = json.load(open(sys.argv[1], encoding="utf-8"))
-plays = data["final"]
+d = json.load(open(sys.argv[1], encoding="utf-8"))
 
-STATUS_MAP = {"live": "live", "works": "works", "fix": "fix", "unc": "unc", "drop": "drop"}
+# key: (display name, company group). Order = dropdown order.
+PRODUCTS = {
+    "connections-crm": ("Connections CRM", "Connections"),
+    "myconnect": ("MyConnect Card", "Connections"),
+    "events": ("Connections Events", "Connections"),
+    "connections-platform": ("Connections platform and logins", "Connections"),
+    "pay": ("Connections Pay", "Connections"),
+    "learn": ("Learn and Lift", "Connections"),
+    "accap": ("Accredited Capitalists", "Connections"),
+    "sagethumbs": ("SageThumbs 2K", "Lunarwerx"),
+    "codex-forecast": ("Codex Forecast", "Lunarwerx"),
+    "model-odds": ("Model Odds", "Lunarwerx"),
+    "agenthydra": ("AgentHydra", "Lunarwerx"),
+    "monkeywerx": ("MonkeyWerx", "Lunarwerx"),
+    "vectormagik": ("VectorMagik", "Lunarwerx"),
+    "quickdictate": ("QuickDictate", "Lunarwerx"),
+    "watcharr": ("Watcharr", "Lunarwerx"),
+    "askarr": ("Askarr", "Lunarwerx"),
+    "promptr": ("PromptR", "Lunarwerx"),
+    "couchbuddy": ("CouchBuddy", "Lunarwerx"),
+    "anatomyof": ("AnatomyOf", "Lunarwerx"),
+    "rolodexter": ("RoloDexter", "Lunarwerx"),
+    "normwind": ("NormWind", "Lunarwerx"),
+    "repoyeti": ("RepoYeti", "Lunarwerx"),
+    "glimmer": ("Glimmer Anti-Cheat", "Lunarwerx"),
+    "packingbuddy": ("Packing Buddy", "Buddy line"),
+    "raisebuddy": ("Raise Buddy", "Buddy line"),
+    "postalbuddy": ("Postal Buddy", "Buddy line"),
+    "benefitbuddy": ("Benefit Buddy", "Buddy line"),
+    "billingbuddy": ("Billing Buddy", "Buddy line"),
+    "radiologistbuddy": ("Radiologist Buddy", "Buddy line"),
+    "reelbuddy": ("Reel Buddy", "Buddy line"),
+    "operatorlink": ("OperatorLink", "Buddy line"),
+    "fixembed": ("FixEmbed", "Jacob"),
+    "ftw-foundation": ("Future That Works Foundation", "Causes"),
+    "radiology-research": ("Radiology cancer research", "Causes"),
+}
+# Researched but not pushed yet (owner, 2026-12-02): kept in the private log only.
+HOLD = {"devwebui", "mgai", "mcpmypc"}
+
+STATUS = {"live", "works", "fix", "unc", "drop"}
 
 
 def slim(p):
     v = p.get("value") or {}
     s = p.get("scores") or {}
+    raw = p.get("products", [])
+    if raw and raw[0] in HOLD:
+        return None
+    prods = [k for k in raw if k in PRODUCTS]
     return {
-        "id": p["id"],
-        "t": p["title"],
-        "d": p["tldr"],
-        "f": p.get("fits", []),
-        "w": p.get("where", []),
-        "src": p.get("source", ""),
-        "r": p.get("risk") or (p.get("grey", "") + " risk" if p.get("grey") else ""),
-        "st": STATUS_MAP.get(p.get("status", "unc"), "unc"),
-        "k": p.get("killer", 0),
-        "m": s.get("money", 0),
-        "sp": s.get("speed", 0),
-        "e": s.get("edge", 0),
-        "why": s.get("money_why", ""),
-        "lo": v.get("y1_low", 0),
-        "mid": v.get("y1_mid", 0),
-        "hi": v.get("y1_high", 0),
-        "ceil": v.get("ceiling_3y_usd", 0),
-        "days": v.get("days_to_first_dollar", 0),
-        "hrs": v.get("hours_per_week", 0),
-        "math": v.get("math", ""),
-        "new": p["id"] > 30,
+        "id": p["id"], "t": p["title"], "d": p["tldr"], "p": prods, "w": p.get("where", []),
+        "src": p.get("source", ""), "r": p.get("risk") or ((p.get("grey") or "") + " risk"),
+        "st": p.get("status") if p.get("status") in STATUS else "unc", "k": p.get("killer", 0),
+        "m": s.get("money", 0), "sp": s.get("speed", 0), "e": s.get("edge", 0), "why": s.get("money_why", ""),
+        "lo": v.get("y1_low", 0), "mid": v.get("y1_mid", 0), "hi": v.get("y1_high", 0),
+        "mo": v.get("y1_mid_with_offer", v.get("y1_mid", 0)), "ceil": v.get("ceiling_3y_usd", 0),
+        "days": v.get("days_to_first_dollar", 0), "hrs": v.get("hours_per_week", 0), "math": v.get("math", ""),
+        "new": p["id"] > 76,
     }
 
 
-rows = [slim(p) for p in plays]
-top10_mid = sum(r["mid"] for r in sorted(rows, key=lambda r: -r["k"])[:10])
-synth_html = markdown.markdown(data.get("synthesis", ""), extensions=["tables"])
-n_new = sum(1 for r in rows if r["new"])
-
-TEMPLATE = open(sys.argv[3] if len(sys.argv) > 3 else "template.html", encoding="utf-8").read()
-out = (TEMPLATE
-       .replace("__DATA__", json.dumps(rows, ensure_ascii=False).replace("</", "<\\/"))
-       .replace("__UPDATED__", html.escape(data.get("updated", "")))
-       .replace("__COUNT__", str(len(rows)))
-       .replace("__NEW__", str(n_new))
-       .replace("__TOP10__", f"${top10_mid:,.0f}")
+rows = [r for r in (slim(p) for p in d["final"]) if r is not None]
+n_hold = len(d["final"]) - len(rows)
+held = [r for r in rows if not r["p"]]
+rows = [r for r in rows if r["p"]]
+offers = [o for o in d.get("offers", []) if o.get("product") in PRODUCTS]
+offers.sort(key=lambda o: -(o.get("ltv_with_offer_usd") or 0))
+offer_rows = [{
+    "k": o["product"], "n": PRODUCTS[o["product"]][0], "g": PRODUCTS[o["product"]][1],
+    "now": o.get("current_price", ""), "ltv": o.get("current_ltv_usd", 0), "offer": o.get("recommended_offer", ""),
+    "ladder": o.get("price_ladder", ""), "ltvo": o.get("ltv_with_offer_usd", 0), "ready": o.get("readiness_note", ""),
+    "wins": o.get("quick_wins", []),
+} for o in offers]
+prod_list = [[k, n, g] for k, (n, g) in PRODUCTS.items()]
+top10 = sorted(rows, key=lambda r: -r["k"])[:10]
+synth_html = markdown.markdown(d.get("synthesis_public") or d.get("synthesis", ""), extensions=["tables"])
+J = lambda x: json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
+T = open(sys.argv[3], encoding="utf-8").read()
+out = (T.replace("__DATA__", J(rows)).replace("__OFFERS__", J(offer_rows)).replace("__PRODUCTS__", J(prod_list))
+       .replace("__UPDATED__", html.escape(d.get("updated", ""))).replace("__COUNT__", str(len(rows)))
+       .replace("__NEW__", str(sum(r["new"] for r in rows))).replace("__NPROD__", str(len({k for r in rows for k in r["p"]})))
+       .replace("__TOP10__", f"${sum(r['mid'] for r in top10):,.0f}").replace("__TOP10O__", f"${sum(r['mo'] for r in top10):,.0f}")
        .replace("__SYNTH__", synth_html))
 open(sys.argv[2], "w", encoding="utf-8").write(out)
-print("rows", len(rows), "new", n_new, "top10 mid", round(top10_mid))
+print("rows", len(rows), "held product plays", n_hold, "untagged", len(held), "offers", len(offer_rows))
