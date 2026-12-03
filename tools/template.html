@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Intent Signals: every play, per product, priced and scored</title>
+<title>Intent Signals: TL;DR</title>
 <style>
 :root{--bg:#fbfaf7;--fg:#1d1d1b;--mut:#6b6a66;--line:#e4e1da;--card:#fff;--acc:#b4532a;--ok:#2f7a4a;--ok2:#4f8f3a;--warn:#a5661b;--bad:#a83232;--chip:#f1eee8;--gold:#b8860b}
 @media (prefers-color-scheme:dark){:root{--bg:#161615;--fg:#ecebe6;--mut:#a09e97;--line:#2e2d2a;--card:#1e1e1c;--acc:#e08a5e;--ok:#6cc08b;--ok2:#9fcf7a;--warn:#e0aa5e;--bad:#e07a7a;--chip:#2a2926;--gold:#e5b94a}}
@@ -60,47 +60,51 @@ td.n{white-space:nowrap}
 ul{padding-left:20px}
 a{color:var(--acc)}
 footer{margin-top:36px;font-size:13px;color:var(--mut)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:14px 0 12px;flex-wrap:wrap}
+.tabs a{padding:7px 14px;border:1px solid transparent;border-bottom:none;border-radius:8px 8px 0 0;color:var(--mut);text-decoration:none;font-weight:600;font-size:15px}
+.tabs a.on{color:var(--fg);background:var(--card);border-color:var(--line);margin-bottom:-1px}
+section[data-tab]{display:none}
+section[data-tab].on{display:block}
+.more{display:block;margin:14px auto 0;font:inherit;font-size:14px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
 @media (max-width:560px){.item{grid-template-columns:1fr}.item > *,.item > :not(.score){grid-column:1}.score{grid-row:auto;text-align:left;display:flex;gap:8px;align-items:baseline}select{min-width:0;max-width:none;width:100%}.bar label{flex:1 1 45%}}
 </style>
 </head>
 <body>
 <main>
-<h1>Intent Signals: every play, per product, priced and scored</h1>
-<p class="meta">Updated __UPDATED__ · __COUNT__ plays across __NPROD__ products (__NEW__ new this round) · checked against live sources, priced at today's prices and with a recommended offer, scored by three independent judges</p>
+<h1>Intent Signals: TL;DR</h1>
+<p class="meta">Updated __UPDATED__ · every play checked against its live source, priced, and scored by three independent judges</p>
 
-<p class="big">Each play is a place where buyers, users or donors show in public, with a date on it, that they need something now, or a lever that puts you in front of them for free. Pick a product below to see only its plays.</p>
+<nav class="tabs" id="tabs"><a href="#plays">Plays</a><a href="#plan">The plan</a><a href="#offers">Offers per product</a><a href="#rules">Rules and dead ends</a></nav>
 
+<section data-tab="plays">
+<p class="big">Places where buyers, users or donors show, in public and with a date on it, that they need something now. Scores out of 10 blend money (45%), speed (30%) and edge (25%). Plays under 5 are hidden until you ask.</p>
 <div class="kpis">
-<div class="kpi"><b>__COUNT__</b><span>plays, each tagged to the products it serves</span></div>
-<div class="kpi"><b>__TOP10__</b><span>year 1, middle estimate, top 10 plays at today's prices (overlaps exist)</span></div>
-<div class="kpi"><b>__TOP10O__</b><span>the same top 10 with the recommended offers in place</span></div>
+<div class="kpi"><b>__TOP10__</b><span>year 1, top 10 plays at today's prices</span></div>
+<div class="kpi"><b>__TOP10O__</b><span>the same top 10 with the recommended offers</span></div>
+<div class="kpi"><b>__COUNT__</b><span>plays across __NPROD__ products</span></div>
 </div>
-
-<p class="legend">Killer score (out of 10) = money 45% + speed and ease 30% + edge and safety 25%. Dollar figures are conservative estimates; unknown prices are assumptions. The colored bar shows <b>where you act</b>; the outlined tags show <b>which product</b>.</p>
-
 <div class="bar" id="bar">
 <label>Product<select id="fp"></select></label>
 <label>Where you act<select id="fc"></select></label>
+<label>Min score<select id="fm"></select></label>
 <label>Status<select id="fs"></select></label>
 <label>Sort by<select id="fo"></select></label>
 <span class="count" id="count"></span>
 </div>
 <div class="list" id="list"></div>
+<button class="more" id="more" hidden></button>
+</section>
 
-<h2>Pricing and offers, per product</h2>
-<p class="legend">What one won customer or donor is worth over 3 years at today's price, and with the recommended offer. Sorted by value with the offer.</p>
-<div class="tw"><table id="offers"></table></div>
-
-<h2>The plan: what to push first</h2>
+<section data-tab="plan">
 <div class="synth">__SYNTH__</div>
+</section>
 
-<h2>Dead ends (don't bother)</h2>
-<ul class="dead">
-<li><b>Political-donor lists:</b> illegal to use for sales (federal law).</li>
-<li><b>Upwork job feeds:</b> shut down Aug 2024. <b>Reddit's and X's free APIs:</b> gone; use free keyword alerts like F5Bot.</li>
-<li><b>Eventbrite and Luma event search:</b> no public search API. <b>GummySearch:</b> closed Nov 2025.</li>
-</ul>
+<section data-tab="offers">
+<p class="legend">What one won customer or donor is worth over 3 years at today's price, and with the recommended offer. Pick a product on the Plays tab to narrow this table too.</p>
+<div class="tw"><table id="offers"></table></div>
+</section>
 
+<section data-tab="rules">
 <h2>Lines not to cross</h2>
 <ul class="dead">
 <li>Email follows CAN-SPAM, business to business included. No Discord self-bots or mass DMs.</li>
@@ -108,6 +112,13 @@ footer{margin-top:36px;font-size:13px;color:var(--mut)}
 <li>Investor-event invites can raise securities rules; charity asks can need state registration; health tools make no medical claims.</li>
 <li>Reply in public where you can, say you made it, one follow-up max.</li>
 </ul>
+<h2>Dead ends (don't bother)</h2>
+<ul class="dead">
+<li><b>Political-donor lists:</b> illegal to use for sales (federal law).</li>
+<li><b>Upwork job feeds:</b> shut down Aug 2024. <b>Reddit's and X's free APIs:</b> gone; use free keyword alerts like F5Bot.</li>
+<li><b>Eventbrite and Luma event search:</b> no public search API. <b>GummySearch:</b> closed Nov 2025.</li>
+</ul>
+</section>
 
 <footer>Inspired by <a href="https://x.com/dimitarangg/status/2128154765704003599">this post</a> about finding buyers in LinkedIn comments. Estimates, not promises. Updated in place as the research continues.</footer>
 </main>
@@ -125,12 +136,18 @@ const groups=[...new Set(PRODS.map(p=>p[2]))];
 fill("fp",null,`<option value="all">All products (${P.length})</option>`+groups.map(g=>`<optgroup label="${esc(g)}">`+PRODS.filter(p=>p[2]===g&&cnt(p[0])).map(([k,n])=>`<option value="${k}">${esc(n)} (${cnt(k)})</option>`).join("")+`</optgroup>`).join(""));
 fill("fc",[["all","Anywhere"],...Object.entries(CH).map(([k,v])=>[k,v[0]])]);
 fill("fs",[["all","Any status"],...Object.entries(ST)]);
+fill("fm",[["5","5 and up"],["6","6 and up"],["4","4 and up"],["0","Show all"]]);
+document.getElementById("more").onclick=()=>{document.getElementById("fm").value="0";render();};
+function tab(){const t=(location.hash||"#plays").slice(1);document.querySelectorAll("section[data-tab]").forEach(x=>x.classList.toggle("on",x.dataset.tab===t));document.querySelectorAll("#tabs a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+t));}
+window.addEventListener("hashchange",tab);tab();
 fill("fo",Object.entries(SORT));
 function render(){
- const fp=document.getElementById("fp").value,fc=document.getElementById("fc").value,fs=document.getElementById("fs").value,so=document.getElementById("fo").value;
- const rows=P.filter(p=>(fp==="all"||p.p.includes(fp))&&(fc==="all"||p.w.includes(fc))&&(fs==="all"||p.st===fs))
+ const fm=+document.getElementById("fm").value,fp=document.getElementById("fp").value,fc=document.getElementById("fc").value,fs=document.getElementById("fs").value,so=document.getElementById("fo").value;
+ const base=P.filter(p=>(fp==="all"||p.p.includes(fp))&&(fc==="all"||p.w.includes(fc))&&(fs==="all"||p.st===fs));
+ const rows=base.filter(p=>p.k>=fm)
   .sort((a,b)=>so==="days"?((a.days||999)-(b.days||999)):(b[so]-a[so]));
  document.getElementById("count").textContent=rows.length+" of "+P.length+" plays";
+ const hid=base.length-rows.length, mb=document.getElementById("more"); mb.hidden=!hid; mb.textContent="Show "+hid+" more play"+(hid===1?"":"s")+" scoring under "+fm;
  document.getElementById("list").innerHTML=rows.map(p=>{const c=CH[p.w[0]]||["","#999"];return `<div class="item" style="--c1:${c[1]}">
 <div class="score ${p.k>=7.5?"hot":""}"><b>${(+p.k).toFixed(1)}</b><small>/10 killer</small></div>
 <h3><span class="num">#${p.id}</span>${esc(p.t)} ${p.new?'<span class="new">NEW</span>':""} <span class="s ${p.st}">${ST[p.st]}</span></h3>
